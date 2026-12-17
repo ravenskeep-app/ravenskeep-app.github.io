@@ -1,0 +1,30 @@
+---
+/** The latest installer's SHA-256, when the build could read it. */
+import { getRelease } from '../lib/release';
+
+const release = await getRelease();
+---
+
+{
+  release.sha256 && (
+    <p class="sha">
+      <span>SHA-256 of RavensKeep-Setup-{release.version}.exe</span>
+      <code>{release.sha256}</code>
+    </p>
+  )
+}
+
+<style>
+  .sha {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--rk-dim);
+  }
+  .sha code {
+    overflow-wrap: anywhere;
+    color: var(--rk-text);
+    padding: 0.5rem 0.625rem;
+  }
+</style>

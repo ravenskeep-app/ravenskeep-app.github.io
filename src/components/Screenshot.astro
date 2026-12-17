@@ -5,13 +5,16 @@ import type { Screenshot } from '../lib/screenshots';
 
 interface Props {
   shot: Screenshot;
-  /** The `sizes` attribute: how wide the picture shows at each viewport width. */
-  sizes: string;
+  /**
+   * The `sizes` attribute: how wide the picture shows at each viewport width. By default, the
+   * width of a guide page's text column.
+   */
+  sizes?: string;
   /** Load at once, for the picture above the fold. */
   eager?: boolean;
 }
 
-const { shot, sizes, eager = false } = Astro.props;
+const { shot, sizes = '(min-width: 50rem) 45rem, 100vw', eager = false } = Astro.props;
 ---
 
 <Image

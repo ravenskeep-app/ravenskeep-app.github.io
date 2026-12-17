@@ -1,0 +1,43 @@
+---
+title: Download and install
+description: Download the RavensKeep installer, get past the SmartScreen warning and check its SHA-256.
+---
+
+import DownloadButton from '../../../components/DownloadButton.astro';
+import InstallerSha from '../../../components/InstallerSha.astro';
+
+Get **RavensKeep-Setup-x.y.z.exe** from the
+[latest release](https://github.com/ravenskeep-app/releases/releases/latest) and run it.
+
+<DownloadButton />
+
+- It installs for your Windows account only, with no administrator prompt.
+- Your campaigns and settings, in `%APPDATA%\RavensKeep`, are kept when you update or
+  uninstall. The uninstaller asks before it removes them.
+- The installer is code-signed. A new release may still show "Windows protected your PC" while
+  its signature builds a reputation with SmartScreen. Click **More info**, then **Run anyway**.
+- Each release lists the installer's SHA-256, so you can check the download.
+
+Check that your PC can run it in [System requirements](/guide/system-requirements/), then go on to
+the [setup wizard](/guide/setup-wizard/).
+
+## Check the download
+
+The latest installer's SHA-256 is:
+
+<InstallerSha />
+
+To check yours, open PowerShell in the folder you saved it to and run:
+
+```powershell
+Get-FileHash .\RavensKeep-Setup-x.y.z.exe
+```
+
+with the version you downloaded in place of `x.y.z`. The `Hash` it prints must be the same as
+the one above, or the one in the release's notes. If it isn't, don't run the installer: download
+it again.
+
+## Updates
+
+RavensKeep checks for a new version when it starts, and tells you when there is one. Every
+release's changes are in the [changelog](/changelog/).

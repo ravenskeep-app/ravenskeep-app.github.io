@@ -1,0 +1,53 @@
+---
+title: 'Notes: what the Raven knows'
+description: The Compendium of entries the Raven reads, shared worlds, and exporting a wiki for your group.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+import { SCREENSHOTS } from '../../../lib/screenshots';
+
+<Screenshot shot={SCREENSHOTS.entry} />
+
+Notes is your campaign wiki, and it's what the Raven reads:
+
+- **Your character** (or **Your table**, for a game master) and **Story** head the list,
+  followed by the party and an entry for every NPC, place, faction, item, god and thread.
+- Each entry has a picture, which you can paste, drop in or **Generate**, plus tabs for its
+  sections, tags, relationships, **Secrets**, and **History…**, which shows what each notes
+  update changed.
+- **Always known** entries go with every suggestion and answer. Others are looked up only
+  when they're relevant. The chip beside Back and Forward shows which an entry is, and
+  switches it. The bars at the top show how much of the Raven's reading budget your notes use.
+- Link entries with `[[Name]]`, or type `[[` to pick one. Relationships take any verb ("sworn
+  enemy of"), and **Show map** draws an entry's neighbours.
+- Threads have a status (**Open**, **Resolved** or **Abandoned**), and the Raven treats closed
+  threads as finished.
+- **Find what's missing** reads your transcripts for names that have no entry yet.
+- **Update campaign notes…** proposes changes from a session, and **Update from notes…** on
+  an entry's page writes that one entry up from what your other entries and recaps say about
+  it. You review each change before it's saved.
+- **Import from a source…** reads a long text, such as a player's guide or a gazetteer, into
+  new entries and additions to existing ones. Paste it, or open a text file or a PDF and pick
+  its pages. Each part is reviewed before anything is saved.
+- Most changes save at once, with **Undo** in the toast.
+- **Advanced** edits the Markdown files directly. Your notes are plain `.md` files in your
+  data folder.
+
+## Shared worlds
+
+**Shared worlds** (**Settings › Worlds**) hold a setting, with its gods, places and factions,
+that several campaigns read. A world entry has the same page as a campaign entry, picture
+included, and every campaign in the world sees it. A campaign can write its own version of a
+world entry, and RavensKeep tells you when the world's version changes. In the Worlds editor,
+**Update from notes…** tidies many entries at once, such as ones pasted in from a source book,
+and **Missing entries…** lists the names your world mentions that have no entry yet.
+
+## Export wiki
+
+**Export wiki…**, at the top of Notes, writes a read-only website of the entries you put in the
+wiki, for your group. Secrets never go.
+
+The **In wiki** switch on an entry's page puts it in the wiki or takes it out. In a game
+master's campaign, an entry goes in only once you turn it on. In a player's campaign, entries
+are in unless you turn it off. **In wiki** and **Not in wiki** in the list's **Filter** menu
+show which are which.

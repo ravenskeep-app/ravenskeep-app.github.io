@@ -1,0 +1,32 @@
+---
+title: First launch and the setup wizard
+description: What RavensKeep asks on first launch, and each step of the setup wizard.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+import { SCREENSHOTS } from '../../../lib/screenshots';
+
+On first launch, RavensKeep shows a privacy notice, then offers to run the **setup wizard**.
+You can run the wizard again any time from **Settings › General › Run setup wizard**.
+
+<Screenshot shot={SCREENSHOTS.wizard} />
+
+The wizard walks through:
+
+1. **Audio**: pick **System audio** (hears everyone else on the call) and your **Microphone**
+   (hears you). On a Discord call, pick both, because Discord never plays your own voice back
+   to you. Level meters show that each input hears something.
+2. **Transcription**: downloads whisper.cpp and a speech model. **Auto** picks one for your PC.
+   You can also choose **Fastest**, **Faster**, **Balanced** or **Best**, which trade speed
+   for accuracy.
+3. **AI**: picks the provider for suggestions, recaps and Ask, then **Save and test** checks it
+   works.
+4. **Campaign** (first run): names your campaign and asks whether you're a player or the game
+   master.
+5. **Past sessions** (first run): imports notes from sessions you've already played.
+6. **Discord** (optional): names who is speaking on every line. You create your own Discord
+   application, and no bot joins your call.
+
+Every step shows what's already set up, and **Skip** changes nothing.
+
+Next, start your first game on the [Session](/guide/session/) tab.

@@ -1,0 +1,36 @@
+---
+title: AI providers and cost
+description: Claude Code CLI, the Anthropic API, OpenRouter or Ollama, a model for each job, and what the AI has cost.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+import { SCREENSHOTS } from '../../../lib/screenshots';
+
+<Screenshot shot={SCREENSHOTS.settingsAi} />
+
+In **Settings › AI**, pick one of these providers:
+
+| Provider | What you need |
+|---|---|
+| **Claude Code CLI** | A Claude subscription, with the `claude` command installed. |
+| **Anthropic API** | An Anthropic API key. |
+| **OpenRouter** | An OpenRouter API key. You get many models, including picture models. |
+| **Ollama** | A local [Ollama](https://ollama.com) server. Everything stays on your network. |
+| **Disabled** | Nothing. This is the default: every AI feature is off, and transcription still works. |
+
+Each job (**Suggestions**, **Writing**, **Ask**, **Pictures** and **Describe pictures with**)
+can use its own provider and model. For example, you can keep writing on Claude and make
+pictures on OpenRouter. **Describe pictures with** needs a model that can read pictures; it
+describes each Compendium picture once, so characters look the same from one picture to the
+next.
+
+- **Picture style** sets the **Art style** and **Detail and finish** of every picture, with
+  an **Art style** of its own for each campaign if you want one.
+- **AI spending** in Settings › AI shows what the AI has cost, by day, by campaign, by job and
+  by model.
+- Buttons that use AI show a ✦ spark icon. Turn on **Show cost estimates on AI buttons**, under
+  **Cost estimates**, to see a rough price in their tooltip.
+- API keys are stored in Windows Credential Manager, never in a file. Settings never shows a
+  saved key again.
+
+What each job sends to the provider is in [Privacy](/privacy/).
