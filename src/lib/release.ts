@@ -6,6 +6,8 @@
 import { LINKS } from './site';
 
 const LATEST_RELEASE_API = 'https://api.github.com/repos/ravenskeep-app/releases/releases/latest';
+/** How long each request may take before the read counts as failed, so a hung request can't stall the build. */
+const FETCH_TIMEOUT_MS = 20_000;
 
 /** The latest release's installer. */
 export interface Release {
@@ -110,7 +112,7 @@ async function fetchRelease(fetchFn: typeof fetch, token: string | undefined): P
 }
 
 async function getOk(fetchFn: typeof fetch, url: string, headers?: Record<string, string>): Promise<Response> {
-  const response = await fetchFn(url, { headers });
+  const response = await fetchFn(url, { headers, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
   if (!response.ok) throw new Error(`GET ${url} answered ${response.status} ${response.statusText}`.trim());
   return response;
 }

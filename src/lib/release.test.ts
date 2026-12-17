@@ -65,6 +65,7 @@ describe('loadRelease', () => {
     const [url, init] = fetch.mock.calls[0];
     expect(String(url)).toBe('https://api.github.com/repos/ravenskeep-app/releases/releases/latest');
     expect(init.headers.Authorization).toBe('Bearer ghs_token');
+    expect(init.signal).toBeInstanceOf(AbortSignal);
   });
 
   it('picks the installer named for the tag, not a beta or arm64 build beside it', async () => {
