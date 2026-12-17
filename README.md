@@ -92,7 +92,16 @@ gh api -X PUT repos/ravenskeep-app/ravenskeep-app.github.io/pages -F https_enfor
 ```
 
 Then check that `curl -sI https://www.ravenskeep.app` answers with a redirect to
-`https://ravenskeep.app/`. After that, merge, or run the workflow on `main`.
+`https://ravenskeep.app/`. After that, merge: the push to `main` deploys. The `github-pages`
+environment already exists, and only `main` may deploy to it.
+
+After the first Actions deployment, check again:
+
+```sh
+gh api repos/ravenskeep-app/ravenskeep-app.github.io/pages --jq '{build_type, cname, https_enforced, status}'
+curl -sI https://ravenskeep.app        # 200, and the page is the new landing page
+curl -sI https://www.ravenskeep.app    # 301 to https://ravenskeep.app/
+```
 
 ## Rules for the site
 
