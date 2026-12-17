@@ -5,9 +5,10 @@ description: Download the RavensKeep installer, get past the SmartScreen warning
 
 import DownloadButton from '../../../components/DownloadButton.astro';
 import InstallerSha from '../../../components/InstallerSha.astro';
+import { LINKS } from '../../../lib/site';
 
 Get **RavensKeep-Setup-x.y.z.exe** from the
-[latest release](https://github.com/ravenskeep-app/releases/releases/latest) and run it.
+<a href={LINKS.latestRelease}>latest release</a> and run it.
 
 <DownloadButton />
 
