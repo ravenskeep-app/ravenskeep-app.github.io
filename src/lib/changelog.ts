@@ -4,6 +4,8 @@
  * next build, which the release workflow's `release-published` dispatch starts.
  */
 import type { Loader } from 'astro/loaders';
+import type { Heading, Nodes } from 'mdast';
+import { fromMarkdown } from 'mdast-util-from-markdown';
 import { getApi, type GitHubReadOptions, type GitHubRelease, readOrFallback, RELEASES_API } from './github';
 import { formatDate } from './release';
 import { LINKS } from './site';
@@ -69,26 +71,41 @@ export async function loadChangelog({
 /**
  * Moves the headings in `markdown` down so the highest is level `top`, keeping their order
  * under each other. The notes use `##` and `###`, and must sit under the version's `##`.
- * Lines in fenced code blocks aren't headings, and nothing goes deeper than `######`.
+ * Headings are found by parsing the Markdown, so lines in code blocks are never taken for one.
+ * An underlined (setext) heading becomes a `#` heading, and nothing goes deeper than `######`.
+ * Everything else is left exactly as it was written.
  */
 export function shiftHeadings(markdown: string, top: number): string {
-  const lines = markdown.split('\n');
-  let fence: string | null = null;
-  const headings: { index: number; level: number; rest: string }[] = [];
-  lines.forEach((line, index) => {
-    const fenceMark = line.match(/^ {0,3}(`{3,}|~{3,})/)?.[1];
-    if (fenceMark) {
-      if (fence === null) fence = fenceMark[0];
-      else if (fenceMark[0] === fence) fence = null;
-      return;
-    }
-    const heading = fence === null ? line.match(/^ {0,3}(#{1,6})([ \t].*|)$/) : null;
-    if (heading) headings.push({ index, level: heading[1].length, rest: heading[2] });
-  });
+  const headings: Heading[] = [];
+  const collect = (node: Nodes) => {
+    if (node.type === 'heading') headings.push(node);
+    else if ('children' in node) node.children.forEach(collect);
+  };
+  collect(fromMarkdown(markdown));
   if (headings.length === 0) return markdown;
-  const by = Math.max(0, top - Math.min(...headings.map((h) => h.level)));
-  for (const { index, level, rest } of headings) lines[index] = `${'#'.repeat(Math.min(6, level + by))}${rest}`;
-  return lines.join('\n');
+  const by = Math.max(0, top - Math.min(...headings.map((h) => h.depth)));
+
+  let out = markdown;
+  // From the end, so each edit leaves the offsets of the ones before it as they were.
+  for (const heading of headings.reverse()) {
+    const start = heading.position?.start.offset;
+    const end = heading.position?.end.offset;
+    if (start === undefined || end === undefined) continue;
+    const hashes = '#'.repeat(Math.min(6, heading.depth + by));
+    const source = out.slice(start, end);
+    const atx = source.match(/^(\s*)#+/);
+    let rewritten: string;
+    if (atx) {
+      rewritten = atx[1] + hashes + source.slice(atx[0].length);
+    } else {
+      // Setext: its text, on one line, without the underline.
+      const first = heading.children[0]?.position?.start.offset ?? start;
+      const last = heading.children.at(-1)?.position?.end.offset ?? first;
+      rewritten = `${hashes} ${out.slice(first, last).replace(/\s*\n\s*/g, ' ')}`;
+    }
+    out = out.slice(0, start) + rewritten + out.slice(end);
+  }
+  return out;
 }
 
 /**
