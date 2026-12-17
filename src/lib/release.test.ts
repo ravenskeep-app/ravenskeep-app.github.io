@@ -1,5 +1,14 @@
 import { describe, expect, it, vi } from 'vitest';
-import { formatDate, formatSize, isCI, loadRelease, parseSha256, RELEASE_FALLBACK } from './release';
+import {
+  cacheRelease,
+  formatDate,
+  formatSize,
+  isCI,
+  loadRelease,
+  parseSha256,
+  RELEASE_FALLBACK,
+  type ReleaseInfo,
+} from './release';
 
 const SHA = 'fa2ebfdd99111b4c8ae9c25fe09982949b36b661b72a460b3c904d7edca6e4b5';
 const EXE_URL = 'https://github.com/ravenskeep-app/releases/releases/download/v0.1.4/RavensKeep-Setup-0.1.4.exe';
@@ -132,6 +141,40 @@ describe('loadRelease', () => {
       expect(await loadRelease({ fetch, env: { CI: 'false' }, warn })).toEqual(RELEASE_FALLBACK);
       expect(warn).toHaveBeenCalledOnce();
     });
+  });
+});
+
+describe('cacheRelease', () => {
+  const release = {
+    version: '0.1.4',
+    date: '2026-12-09T07:11:01Z',
+    exeUrl: EXE_URL,
+    exeSize: 17483944,
+    sha256: SHA,
+  };
+
+  it('shares one read between callers and keeps a success', async () => {
+    const load = vi.fn(async () => release);
+    const get = cacheRelease(load);
+    expect(await Promise.all([get(), get()])).toEqual([release, release]);
+    expect(await get()).toBe(release);
+    expect(load).toHaveBeenCalledOnce();
+  });
+
+  it('reads again after a fallback', async () => {
+    const load = vi.fn<() => Promise<ReleaseInfo>>().mockResolvedValueOnce(RELEASE_FALLBACK).mockResolvedValueOnce(release);
+    const get = cacheRelease(load);
+    expect(await get()).toBe(RELEASE_FALLBACK);
+    expect(await get()).toBe(release);
+    expect(await get()).toBe(release);
+    expect(load).toHaveBeenCalledTimes(2);
+  });
+
+  it('reads again after an error', async () => {
+    const load = vi.fn<() => Promise<ReleaseInfo>>().mockRejectedValueOnce(new Error('down')).mockResolvedValueOnce(release);
+    const get = cacheRelease(load);
+    await expect(get()).rejects.toThrow('down');
+    expect(await get()).toBe(release);
   });
 });
 

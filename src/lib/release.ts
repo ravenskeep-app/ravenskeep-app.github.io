@@ -129,12 +129,27 @@ export function parseSha256(text: string, fileName: string): string {
   return line[1].toLowerCase();
 }
 
-let cached: Promise<ReleaseInfo> | undefined;
+/**
+ * Wraps `load` so that callers share one read, and keep a successful one. A fallback (or an
+ * error) isn't kept, so `npm run dev` started offline picks the release up once it's back online.
+ */
+export function cacheRelease(load: () => Promise<ReleaseInfo>): () => Promise<ReleaseInfo> {
+  let cached: Promise<ReleaseInfo> | undefined;
+  return () => {
+    if (!cached) {
+      const pending = load();
+      cached = pending;
+      const forget = () => {
+        if (cached === pending) cached = undefined;
+      };
+      pending.then((release) => release.version === null && forget(), forget);
+    }
+    return cached;
+  };
+}
 
 /** The latest release, read once per build however many components ask. */
-export function getRelease(): Promise<ReleaseInfo> {
-  return (cached ??= loadRelease());
-}
+export const getRelease = cacheRelease(() => loadRelease());
 
 /** "17 MB" for an installer of 17,483,944 bytes, as Windows counts megabytes. */
 export function formatSize(bytes: number): string {
