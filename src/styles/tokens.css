@@ -18,6 +18,9 @@
   --rk-err: #e36d6d;
   --rk-now: #f08a6b;
 
+  /* The shadow under raised pictures. */
+  --rk-shadow: rgb(0 0 0 / 0.45);
+
   /* A faint blue wash, for tinted surfaces. */
   --rk-accent-wash: color-mix(in srgb, var(--rk-accent-dim) 30%, var(--rk-bg));
 
