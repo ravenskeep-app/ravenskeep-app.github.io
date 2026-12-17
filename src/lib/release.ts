@@ -62,7 +62,7 @@ export interface LoadReleaseOptions {
 
 /** Whether the build runs in CI, where a missing release must fail the build. */
 export function isCI(env: Record<string, string | undefined>): boolean {
-  return [env.CI, env.GITHUB_ACTIONS].some((v) => v !== undefined && v !== '' && v !== 'false');
+  return [env.CI, env.GITHUB_ACTIONS].some((v) => !['', '0', 'false'].includes((v ?? '').trim().toLowerCase()));
 }
 
 /**
