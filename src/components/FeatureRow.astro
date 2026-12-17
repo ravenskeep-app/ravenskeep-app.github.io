@@ -1,0 +1,52 @@
+---
+/** A feature: a screenshot beside its text. Every other row puts the picture on the right. */
+import type { Screenshot as Shot } from '../lib/screenshots';
+import Screenshot from './Screenshot.astro';
+
+interface Props {
+  title: string;
+  shot: Shot;
+  /** Put the picture on the right. */
+  flip?: boolean;
+}
+
+const { title, shot, flip = false } = Astro.props;
+---
+
+<article class:list={['row', { flip }]}>
+  <div class="text">
+    <h3>{title}</h3>
+    <slot />
+  </div>
+  <div class="picture">
+    <Screenshot shot={shot} sizes="(min-width: 56rem) 40rem, 100vw" />
+  </div>
+</article>
+
+<style>
+  .row {
+    display: grid;
+    gap: 1.5rem 3rem;
+    align-items: center;
+  }
+  .row + .row {
+    margin-top: clamp(3rem, 2rem + 4vw, 5rem);
+  }
+  .text :global(p) {
+    color: var(--rk-dim);
+  }
+  @media (min-width: 56rem) {
+    .row {
+      grid-template-columns: 3fr 2fr;
+    }
+    .picture {
+      order: -1;
+    }
+    .flip {
+      grid-template-columns: 2fr 3fr;
+    }
+    .flip .picture {
+      order: 1;
+    }
+  }
+</style>

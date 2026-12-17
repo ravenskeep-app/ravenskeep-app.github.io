@@ -1,0 +1,58 @@
+/* Maps the app's tokens onto Starlight's. The site is dark only, like the app. */
+@import './tokens.css';
+
+:root,
+::backdrop {
+  --sl-color-white: var(--rk-bright);
+  --sl-color-gray-1: var(--rk-text);
+  --sl-color-gray-2: var(--rk-text);
+  --sl-color-gray-3: var(--rk-dim);
+  --sl-color-gray-4: color-mix(in srgb, var(--rk-dim) 50%, var(--rk-line));
+  --sl-color-gray-5: var(--rk-line);
+  --sl-color-gray-6: var(--rk-panel);
+  --sl-color-black: var(--rk-bg);
+
+  --sl-color-accent-low: var(--rk-accent-wash);
+  --sl-color-accent: var(--rk-accent-dim);
+  --sl-color-accent-high: var(--rk-accent);
+
+  /* Asides and badges: blue for notes and tips, the app's status colours for the rest. */
+  --sl-color-blue-low: var(--rk-accent-wash);
+  --sl-color-blue: var(--rk-accent-dim);
+  --sl-color-blue-high: var(--rk-accent);
+  --sl-color-purple-low: var(--rk-accent-wash);
+  --sl-color-purple: var(--rk-accent-dim);
+  --sl-color-purple-high: var(--rk-accent);
+  --sl-color-green-low: color-mix(in srgb, var(--rk-ok) 20%, var(--rk-bg));
+  --sl-color-green: var(--rk-ok);
+  --sl-color-green-high: var(--rk-ok);
+  --sl-color-orange-low: color-mix(in srgb, var(--rk-now) 20%, var(--rk-bg));
+  --sl-color-orange: var(--rk-now);
+  --sl-color-orange-high: var(--rk-now);
+  --sl-color-red-low: color-mix(in srgb, var(--rk-err) 20%, var(--rk-bg));
+  --sl-color-red: var(--rk-err);
+  --sl-color-red-high: var(--rk-err);
+
+  --sl-color-text-accent: var(--rk-accent);
+  --sl-color-bg-nav: var(--rk-panel);
+  --sl-color-bg-sidebar: var(--rk-panel);
+  --sl-color-bg-inline-code: var(--rk-panel2);
+
+  --sl-font: var(--rk-sans);
+  --sl-font-mono: var(--rk-mono);
+}
+
+.site-title,
+.sl-markdown-content :is(h1, h2, h3, h4, h5, h6),
+h1#_top {
+  font-family: var(--rk-serif);
+}
+
+.site-title {
+  color: var(--rk-text);
+}
+
+/* The divider after the social icons separates them from the theme picker, which the site drops. */
+.social-icons::after {
+  content: none;
+}

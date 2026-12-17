@@ -1,0 +1,94 @@
+---
+import { formatDate, getRelease } from '../lib/release';
+import { LINKS } from '../lib/site';
+import DownloadButton from './DownloadButton.astro';
+import Section from './Section.astro';
+
+const release = await getRelease();
+---
+
+<Section id="download" title="Download RavensKeep" raised>
+  <div class="cta">
+    <div>
+      <DownloadButton />
+      {
+        release.version ? (
+          <p class="released">
+            Version {release.version}, released <time datetime={release.date}>{formatDate(release.date)}</time>.
+            {' '}
+            <a href={LINKS.changelog}>What’s new</a>
+          </p>
+        ) : (
+          <p class="released">
+            The <a href={LINKS.latestRelease}>latest release</a> on GitHub.
+          </p>
+        )
+      }
+      {
+        release.sha256 && (
+          <p class="sha">
+            <span>SHA-256 of the installer</span>
+            <code>{release.sha256}</code>
+          </p>
+        )
+      }
+    </div>
+    <div>
+      <h3>System requirements</h3>
+      <ul>
+        <li>Windows 10 or 11, 64-bit.</li>
+        <li>
+          Transcription runs on the CPU, or on any graphics card with Vulkan (AMD, Intel or NVIDIA). A
+          graphics card makes it a lot faster.
+        </li>
+        <li>A one-time download of about 500 MB for transcription.</li>
+        <li>An AI provider for the AI features. Transcription works without one.</li>
+      </ul>
+      <p class="note">
+        It installs for your Windows account only, with no administrator prompt. The installer is
+        code-signed, but a new release may still show “Windows protected your PC” while its signature
+        builds a reputation with SmartScreen.
+        Click <strong>More info</strong>, then <strong>Run anyway</strong>.
+      </p>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .cta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 2rem 3rem;
+    align-items: start;
+  }
+  .released {
+    margin-top: 1rem;
+    color: var(--rk-dim);
+  }
+  .sha {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--rk-dim);
+  }
+  .sha code {
+    overflow-wrap: anywhere;
+    color: var(--rk-text);
+    padding: 0.5rem 0.625rem;
+  }
+  ul {
+    padding-left: 1.25rem;
+    margin: 0 0 1rem;
+  }
+  li + li {
+    margin-top: 0.375rem;
+  }
+  li::marker {
+    color: var(--rk-accent);
+  }
+  .note {
+    font-size: 0.9375rem;
+    color: var(--rk-dim);
+  }
+</style>

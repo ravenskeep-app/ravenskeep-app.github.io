@@ -1,0 +1,69 @@
+---
+import Section from './Section.astro';
+
+const columns = [
+  {
+    title: 'For players',
+    points: [
+      'Ideas come in your character’s voice, with a line on why.',
+      '“Your character” and “Story” head your notes, followed by the party.',
+      'Ask what an NPC asked you to do, and get the answer with links to where it came from.',
+      'In a player’s campaign, the Raven never reads your entries’ secrets.',
+    ],
+  },
+  {
+    title: 'For game masters',
+    points: [
+      '“Your table” heads your notes, with an entry for every NPC, place, faction, item, god and plot thread.',
+      'Paste a player’s guide or open a PDF, and it proposes entries for the people, places and factions in it.',
+      'Shared worlds hold a setting that several campaigns read.',
+      'Export a read-only wiki of the entries you choose for your group. Secrets never go.',
+    ],
+  },
+];
+---
+
+<Section
+  id="players-and-gms"
+  title="For players and game masters"
+  intro="When you make a campaign, RavensKeep asks whether you’re a player or the game master."
+>
+  <div class="columns">
+    {
+      columns.map(({ title, points }) => (
+        <div class="column">
+          <h3>{title}</h3>
+          <ul>
+            {points.map((point) => (
+              <li>{point}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</Section>
+
+<style>
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 1.25rem;
+  }
+  .column {
+    background: var(--rk-panel);
+    border: 1px solid var(--rk-line);
+    border-radius: var(--rk-radius);
+    padding: 1.5rem;
+  }
+  ul {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+  li + li {
+    margin-top: 0.5rem;
+  }
+  li::marker {
+    color: var(--rk-accent);
+  }
+</style>

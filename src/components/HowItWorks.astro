@@ -1,0 +1,64 @@
+---
+import Section from './Section.astro';
+
+const steps = [
+  {
+    title: 'It listens',
+    text: 'At the table, on a Discord call or in a game’s text chat. It hears your microphone and your PC’s audio, which includes everyone on the call, and transcribes both on your own PC. For games played in text chat, it reads the chat log or the chat box on screen.',
+  },
+  {
+    title: 'The Raven suggests an idea',
+    text: 'It takes a quick, cheap look at what’s being said, and only asks the AI when a moment might deserve a nudge: when someone names a person, place or thing from your notes, or when you press Check in.',
+  },
+  {
+    title: 'It writes the recap',
+    text: 'After the game it writes the recap, adds the session to the Raven’s memory, and proposes updates to your notes, which you review before anything is saved.',
+  },
+];
+---
+
+<Section id="how-it-works" title="How it works">
+  <ol class="steps">
+    {
+      steps.map(({ title, text }, i) => (
+        <li>
+          <span class="number" aria-hidden="true">{i + 1}</span>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))
+    }
+  </ol>
+</Section>
+
+<style>
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.25rem;
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+  }
+  li {
+    background: var(--rk-panel);
+    border: 1px solid var(--rk-line);
+    border-radius: var(--rk-radius);
+    padding: 1.5rem;
+  }
+  .number {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    margin-bottom: 0.75rem;
+    border-radius: 50%;
+    border: 1px solid var(--rk-accent-dim);
+    color: var(--rk-accent);
+    font-weight: 600;
+  }
+  p {
+    margin: 0;
+    color: var(--rk-dim);
+  }
+</style>

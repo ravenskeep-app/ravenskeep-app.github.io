@@ -1,0 +1,33 @@
+/*
+ * The app's colour tokens and fonts, from app/lib/theme.dart in ravenskeep-app/ravenskeep.
+ * Use accent and accent-dim for anything that isn't a status; ok, err and now are only for
+ * success, failure and attention.
+ */
+:root {
+  --rk-bg: #101317;
+  --rk-panel: #171b21;
+  --rk-panel2: #1e232b;
+  --rk-line: #2b313b;
+  --rk-text: #dfe3ea;
+  --rk-dim: #8a93a3;
+  --rk-accent: #8fb3ff;
+  --rk-accent-dim: #4a6aa8;
+  --rk-on-accent: #0d1320;
+  --rk-bright: #ffffff;
+  --rk-ok: #79c99a;
+  --rk-err: #e36d6d;
+  --rk-now: #f08a6b;
+
+  /* A faint blue wash, for tinted surfaces. */
+  --rk-accent-wash: color-mix(in srgb, var(--rk-accent-dim) 30%, var(--rk-bg));
+
+  --rk-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --rk-sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', 'Noto Sans', Arial,
+    sans-serif;
+  --rk-mono: Consolas, ui-monospace, SFMono-Regular, Menlo, Monaco, 'Liberation Mono', monospace;
+
+  --rk-radius: 0.5rem;
+  --rk-max-width: 72rem;
+
+  color-scheme: dark;
+}

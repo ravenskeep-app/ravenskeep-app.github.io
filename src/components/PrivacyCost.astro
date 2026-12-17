@@ -1,0 +1,61 @@
+---
+import { LINKS } from '../lib/site';
+import Section from './Section.astro';
+
+const points = [
+  {
+    title: 'Transcription runs on your PC',
+    text: 'whisper.cpp runs locally, and no audio is ever sent anywhere. Recordings are made only when you tick Record this session.',
+  },
+  {
+    title: 'You bring your own AI provider',
+    text: 'Claude Code CLI, the Anthropic API, OpenRouter or a local Ollama. The AI is off until you pick one, and transcription works without it. AI spending shows what it has cost, by day, campaign, job and model.',
+  },
+  {
+    title: 'No telemetry',
+    text: 'Apart from the AI, RavensKeep goes online only to check for a new version, to download the speech model and whisper.cpp, and to sign in to Discord if you turn on speaker names. Your API keys stay in Windows Credential Manager.',
+  },
+];
+---
+
+<Section id="privacy-and-cost" title="Privacy and cost">
+  <ul class="points">
+    {
+      points.map(({ title, text }) => (
+        <li>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="more">
+    Read what each AI job sends in <a href={LINKS.privacy}>Privacy</a>, and what each provider needs
+    in <a href={LINKS.aiProviders}>AI providers and cost</a>.
+  </p>
+</Section>
+
+<style>
+  .points {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.25rem 2rem;
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+  }
+  li {
+    border-top: 2px solid var(--rk-accent-dim);
+    padding-top: 1rem;
+  }
+  h3 {
+    font-size: 1.1875rem;
+  }
+  li p {
+    color: var(--rk-dim);
+    margin: 0;
+  }
+  .more {
+    margin: 2rem 0 0;
+  }
+</style>
