@@ -5,6 +5,7 @@ description: Download the RavensKeep installer, get past the SmartScreen warning
 
 import DownloadButton from '../../../components/DownloadButton.astro';
 import InstallerSha from '../../../components/InstallerSha.astro';
+import SmartScreenNote from '../../../components/SmartScreenNote.astro';
 import { LINKS } from '../../../lib/site';
 
 Get **RavensKeep-Setup-x.y.z.exe** from the
@@ -15,8 +16,7 @@ Get **RavensKeep-Setup-x.y.z.exe** from the
 - It installs for your Windows account only, with no administrator prompt.
 - Your campaigns and settings, in `%APPDATA%\RavensKeep`, are kept when you update or
   uninstall. The uninstaller asks before it removes them.
-- The installer is code-signed. A new release may still show "Windows protected your PC" while
-  its signature builds a reputation with SmartScreen. Click **More info**, then **Run anyway**.
+- <SmartScreenNote />
 - Each release lists the installer's SHA-256, so you can check the download.
 
 Check that your PC can run it in [System requirements](/guide/system-requirements/), then go on to
