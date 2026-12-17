@@ -21,7 +21,7 @@ const steps = [
   <ol class="steps">
     {
       steps.map(({ title, text }, i) => (
-        <li>
+        <li class="card">
           <span class="number" aria-hidden="true">{i + 1}</span>
           <h3>{title}</h3>
           <p>{text}</p>
@@ -39,12 +39,6 @@ const steps = [
     list-style: none;
     margin: 1.5rem 0 0;
     padding: 0;
-  }
-  li {
-    background: var(--rk-panel);
-    border: 1px solid var(--rk-line);
-    border-radius: var(--rk-radius);
-    padding: 1.5rem;
   }
   .number {
     display: inline-grid;

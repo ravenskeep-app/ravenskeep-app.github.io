@@ -89,6 +89,32 @@ img {
   padding-inline: 1.25rem;
 }
 
+/* A panel-coloured card, for steps and columns. */
+.card {
+  background: var(--rk-panel);
+  border: 1px solid var(--rk-line);
+  border-radius: var(--rk-radius);
+  padding: 1.5rem;
+}
+
+/* A bulleted list with accent markers. */
+.bullets {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.bullets:last-child {
+  margin-bottom: 0;
+}
+
+.bullets li + li {
+  margin-top: 0.5rem;
+}
+
+.bullets li::marker {
+  color: var(--rk-accent);
+}
+
 .skip-link {
   position: absolute;
   left: 1rem;

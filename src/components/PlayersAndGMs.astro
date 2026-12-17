@@ -31,9 +31,9 @@ const columns = [
   <div class="columns">
     {
       columns.map(({ title, points }) => (
-        <div class="column">
+        <div class="card">
           <h3>{title}</h3>
-          <ul>
+          <ul class="bullets">
             {points.map((point) => (
               <li>{point}</li>
             ))}
@@ -49,21 +49,5 @@ const columns = [
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
     gap: 1.25rem;
-  }
-  .column {
-    background: var(--rk-panel);
-    border: 1px solid var(--rk-line);
-    border-radius: var(--rk-radius);
-    padding: 1.5rem;
-  }
-  ul {
-    margin: 0;
-    padding-left: 1.25rem;
-  }
-  li + li {
-    margin-top: 0.5rem;
-  }
-  li::marker {
-    color: var(--rk-accent);
   }
 </style>

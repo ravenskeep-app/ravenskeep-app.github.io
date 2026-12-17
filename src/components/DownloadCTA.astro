@@ -35,7 +35,7 @@ const release = await getRelease();
     </div>
     <div>
       <h3>System requirements</h3>
-      <ul>
+      <ul class="bullets">
         <li>Windows 10 or 11, 64-bit.</li>
         <li>
           Transcription runs on the CPU, or on any graphics card with Vulkan (AMD, Intel or NVIDIA). A
@@ -76,16 +76,6 @@ const release = await getRelease();
     overflow-wrap: anywhere;
     color: var(--rk-text);
     padding: 0.5rem 0.625rem;
-  }
-  ul {
-    padding-left: 1.25rem;
-    margin: 0 0 1rem;
-  }
-  li + li {
-    margin-top: 0.375rem;
-  }
-  li::marker {
-    color: var(--rk-accent);
   }
   .note {
     font-size: 0.9375rem;
