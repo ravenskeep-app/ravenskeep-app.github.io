@@ -15,19 +15,23 @@ export const FAVICON = '/favicon-32.png';
 export const THEME_COLOR = '#101317';
 
 const RELEASES_REPO = 'https://github.com/ravenskeep-app/releases';
-const README = `${RELEASES_REPO}#`;
 
-/**
- * Where the footer and the landing page link to. The guide pages arrive with #2; until then
- * these point at the matching sections of the releases README.
- */
+/** The site's own repository, where "Edit page" links lead. */
+export const SITE_REPO = 'https://github.com/ravenskeep-app/ravenskeep-app.github.io';
+
+/** Where the footer, the landing page and the guide link to. */
 export const LINKS = {
-  guide: `${README}getting-started`,
-  changelog: `${RELEASES_REPO}/releases`,
-  faq: `${README}readme`,
-  privacy: `${README}privacy`,
-  aiProviders: `${README}ai-providers-and-cost`,
-  feedback: `${README}updates-problems-and-feedback`,
+  guide: '/guide/',
+  download: '/guide/download/',
+  changelog: '/changelog/',
+  faq: '/faq/',
+  privacy: '/privacy/',
+  aiProviders: '/guide/ai-providers/',
+  feedback: '/feedback/',
   github: RELEASES_REPO,
+  releases: `${RELEASES_REPO}/releases`,
   latestRelease: `${RELEASES_REPO}/releases/latest`,
+  /** Where bug reports and ideas go, as the app's own Report a problem on GitHub does. */
+  issues: `${RELEASES_REPO}/issues`,
+  newIssue: `${RELEASES_REPO}/issues/new`,
 } as const;

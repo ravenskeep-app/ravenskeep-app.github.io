@@ -1,0 +1,39 @@
+---
+/**
+ * Every release's notes, newest first, from the `changelog` collection. Built from GitHub when
+ * the site builds, so it has no "Edit page" link: change the notes on the release instead.
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getEntry, render } from 'astro:content';
+import { CHANGELOG_ID } from '../lib/changelog';
+import { LINKS } from '../lib/site';
+
+const entry = await getEntry('changelog', CHANGELOG_ID);
+const rendered = entry ? await render(entry) : null;
+// The versions only: the notes' own headings would make the list too long to scan.
+const headings = rendered?.headings.filter((h) => h.depth === 2) ?? [];
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Changelog',
+    description: 'What changed in each version of RavensKeep, newest first.',
+    editUrl: false,
+  }}
+  headings={headings}
+>
+  <p>
+    What changed in each version of RavensKeep, newest first. RavensKeep checks for a new version
+    when it starts, and tells you when there is one. <a href={LINKS.download}>Download the latest</a>.
+  </p>
+  {
+    rendered ? (
+      <rendered.Content />
+    ) : (
+      <p>
+        The release notes couldn’t be read when this page was built. Read them on the{' '}
+        <a href={LINKS.releases}>releases page on GitHub</a>.
+      </p>
+    )
+  }
+</StarlightPage>

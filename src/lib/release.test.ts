@@ -3,12 +3,12 @@ import {
   cacheRelease,
   formatDate,
   formatSize,
-  isCI,
   loadRelease,
   parseSha256,
   RELEASE_FALLBACK,
   type ReleaseInfo,
 } from './release';
+import { ACTIONS, api, fakeFetch, LOCAL, offline, text } from './fake-fetch';
 
 const SHA = 'fa2ebfdd99111b4c8ae9c25fe09982949b36b661b72a460b3c904d7edca6e4b5';
 const EXE_URL = 'https://github.com/ravenskeep-app/releases/releases/download/v0.1.4/RavensKeep-Setup-0.1.4.exe';
@@ -22,30 +22,11 @@ const latest = {
   ],
 };
 
-/** A fetch that answers each URL from `routes`, and 404 for anything else. */
-function fakeFetch(routes: Record<string, () => Response>) {
-  return vi.fn(async (input: string | URL | Request) => {
-    const url = String(input);
-    const route = Object.entries(routes).find(([suffix]) => url.endsWith(suffix));
-    return route ? route[1]() : new Response('Not Found', { status: 404, statusText: 'Not Found' });
-  }) as unknown as typeof fetch & ReturnType<typeof vi.fn>;
-}
-
-/** A fetch with no network. */
-const offline: typeof fetch = async () => {
-  throw new TypeError('fetch failed');
-};
-
-const api = (body: unknown) => () => Response.json(body);
-const text = (body: string) => () => new Response(body);
 const good = () =>
   fakeFetch({
     '/releases/latest': api(latest),
     '.exe.sha256': text(`${SHA}  RavensKeep-Setup-0.1.4.exe\r\n`),
   });
-
-const LOCAL = {};
-const ACTIONS = { CI: 'true', GITHUB_ACTIONS: 'true', GITHUB_TOKEN: 'ghs_token' };
 
 describe('loadRelease', () => {
   it('reads the tag, date, installer and its SHA-256', async () => {
@@ -176,23 +157,6 @@ describe('cacheRelease', () => {
     const get = cacheRelease(load);
     await expect(get()).rejects.toThrow('down');
     expect(await get()).toBe(release);
-  });
-});
-
-describe('isCI', () => {
-  it.each([
-    [{}, false],
-    [{ CI: '' }, false],
-    [{ CI: 'false' }, false],
-    [{ CI: 'False' }, false],
-    [{ CI: 'FALSE' }, false],
-    [{ CI: '0' }, false],
-    [{ CI: '0', GITHUB_ACTIONS: 'false' }, false],
-    [{ CI: 'true' }, true],
-    [{ CI: '1' }, true],
-    [{ GITHUB_ACTIONS: 'true' }, true],
-  ])('%o is %s', (env, expected) => {
-    expect(isCI(env)).toBe(expected);
   });
 });
 

@@ -22,9 +22,13 @@ npm run preview   # serve dist/
 | Path | What |
 |---|---|
 | `src/pages/index.astro` | The landing page, built from the sections in `src/components/` |
-| `src/content/docs/` | Starlight pages (the guide). Only the 404 page so far |
+| `src/content/docs/guide/` | The user guide. Its sidebar order is in `astro.config.mjs` |
+| `src/content/docs/` | The FAQ, Privacy and Feedback pages, and the 404 page |
+| `src/pages/changelog.astro` | The changelog, from the `changelog` collection |
 | `src/components/starlight/` | Overrides of Starlight's components: the shared footer and head tags, and no theme picker (the site is dark only, like the app) |
+| `src/lib/github.ts` | Reads the GitHub API when the site builds, and fails a CI build when it can't |
 | `src/lib/release.ts` | Reads the latest release when the site builds |
+| `src/lib/changelog.ts` | Reads every release's notes for the changelog, as a content loader |
 | `src/lib/site.ts` | The site's title, description and links |
 | `src/lib/screenshots.ts` | The app screenshots in `src/assets/screenshots/`, with their alt text |
 | `src/styles/tokens.css` | The app's colour tokens and fonts, from `app/lib/theme.dart` in the app repository |
@@ -43,6 +47,22 @@ page needs no JavaScript and visitors never meet the API's rate limits.
   GitHub, with no version.
 
 Set `GITHUB_TOKEN` to use your own API quota. The workflow passes its token.
+
+## The changelog
+
+`/changelog` is built from the release notes of
+[`ravenskeep-app/releases`](https://github.com/ravenskeep-app/releases/releases), newest first,
+skipping drafts and prereleases. `src/lib/changelog.ts` reads them with the same GitHub helper
+and the same rules: in CI a failed read fails the build, and locally the page links to the
+releases on GitHub instead. Nobody edits it by hand: to change it, edit the notes on the release,
+then rebuild. A new release shows up with the next build, which the `release-published`
+dispatch below starts.
+
+## The guide
+
+The user guide lives here, in `src/content/docs/`, and nowhere else: the releases README only
+links to it. Write it for players and game masters, and check every button name, settings path
+and shortcut against the app. Each page has an "Edit page" link to its file on GitHub.
 
 ## How it deploys
 

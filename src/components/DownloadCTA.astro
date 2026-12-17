@@ -2,7 +2,9 @@
 import { formatDate, getRelease } from '../lib/release';
 import { LINKS } from '../lib/site';
 import DownloadButton from './DownloadButton.astro';
+import InstallerSha from './InstallerSha.astro';
 import Section from './Section.astro';
+import SystemRequirements from './SystemRequirements.astro';
 
 const release = await getRelease();
 ---
@@ -24,31 +26,17 @@ const release = await getRelease();
           </p>
         )
       }
-      {
-        release.sha256 && (
-          <p class="sha">
-            <span>SHA-256 of the installer</span>
-            <code>{release.sha256}</code>
-          </p>
-        )
-      }
+      <InstallerSha />
     </div>
     <div>
       <h3>System requirements</h3>
-      <ul class="bullets">
-        <li>Windows 10 or 11, 64-bit.</li>
-        <li>
-          Transcription runs on the CPU, or on any graphics card with Vulkan (AMD, Intel or NVIDIA). A
-          graphics card makes it a lot faster.
-        </li>
-        <li>A one-time download of about 500 MB for transcription.</li>
-        <li>An AI provider for the AI features. Transcription works without one.</li>
-      </ul>
+      <SystemRequirements />
       <p class="note">
         It installs for your Windows account only, with no administrator prompt. The installer is
         code-signed, but a new release may still show “Windows protected your PC” while its signature
         builds a reputation with SmartScreen.
-        Click <strong>More info</strong>, then <strong>Run anyway</strong>.
+        Click <strong>More info</strong>, then <strong>Run anyway</strong>.{' '}
+        <a href={LINKS.download}>More about installing</a>
       </p>
     </div>
   </div>
@@ -64,18 +52,6 @@ const release = await getRelease();
   .released {
     margin-top: 1rem;
     color: var(--rk-dim);
-  }
-  .sha {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    font-size: 0.875rem;
-    color: var(--rk-dim);
-  }
-  .sha code {
-    overflow-wrap: anywhere;
-    color: var(--rk-text);
-    padding: 0.5rem 0.625rem;
   }
   .note {
     font-size: 0.9375rem;

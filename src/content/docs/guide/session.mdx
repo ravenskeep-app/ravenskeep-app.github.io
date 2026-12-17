@@ -1,0 +1,43 @@
+---
+title: 'Session: during the game'
+description: Start a session from live audio, a chat log or the chat box on screen, and use the transcript, suggestions and notepad while you play.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+import { SCREENSHOTS } from '../../../lib/screenshots';
+
+The app has four tabs: **Session**, **Ask**, **Notes** and **Journal**. **Settings** is on the
+right.
+
+<Screenshot shot={SCREENSHOTS.session} />
+
+Pick a source and press **Start session**:
+
+- **Live capture**: speech from your system audio and microphone.
+- **Chat log**: a game's chat log file or folder, for games played in typed chat.
+- **Chat (screen OCR)**: reads the chat box off the game's window, for games that write no
+  log. **Set up and check** shows what it reads.
+
+With **Live capture**, **Tag speakers by voice** names who said each line by their voice, when
+Discord isn't naming them. Enrol each player's voice with **Voices…** first. It runs on your PC,
+and no audio leaves it.
+
+While the session runs:
+
+- **Transcript** shows every line, and the names of people, places and things from your notes
+  are marked as they're said. **Live recap** keeps a running summary.
+- **Suggestions** shows the Raven's ideas. **Guidance** sets how often it speaks up on its own:
+  Off, Light, Balanced or Hands-On. **Check in** (the lightbulb) asks for an idea right now,
+  and you can type a short question to point it at something ("What should I ask the old
+  hag?"). **Not useful** drops an idea for the rest of the session, and **Never bring this
+  up** mutes it for good.
+- **Mentioned** lists the entries that came up. Expand one for its notes, or open
+  **Details…** to read the whole entry without leaving the session.
+- The **notepad** (**Ctrl+Shift+N**, from any tab while a session runs) saves a quick note with
+  its session time. The recap and notes updates trust your notes over what the transcript
+  heard, and **Write to notes…** turns a note into suggested edits to the right entries.
+- **Transcribe only (no AI)** transcribes without using the AI at all. **Record this session**
+  also keeps the audio.
+
+When you stop, the **After session** bar offers to write the recap, add the session to memory
+and update your campaign notes.

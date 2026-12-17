@@ -3,11 +3,8 @@
  * button links straight to the installer and names its version without any JavaScript.
  */
 
+import { getApi, getOk, type GitHubReadOptions, type GitHubRelease, readOrFallback, RELEASES_API } from './github';
 import { LINKS } from './site';
-
-const LATEST_RELEASE_API = 'https://api.github.com/repos/ravenskeep-app/releases/releases/latest';
-/** How long each request may take before the read counts as failed, so a hung request can't stall the build. */
-const FETCH_TIMEOUT_MS = 20_000;
 
 /** The latest release's installer. */
 export interface Release {
@@ -44,29 +41,6 @@ export const RELEASE_FALLBACK: ReleaseFallback = {
   sha256: null,
 };
 
-interface GitHubAsset {
-  name: string;
-  size: number;
-  browser_download_url: string;
-}
-
-interface GitHubRelease {
-  tag_name: string;
-  published_at: string;
-  assets: GitHubAsset[];
-}
-
-export interface LoadReleaseOptions {
-  fetch?: typeof fetch;
-  env?: Record<string, string | undefined>;
-  warn?: (message: string) => void;
-}
-
-/** Whether the build runs in CI, where a missing release must fail the build. */
-export function isCI(env: Record<string, string | undefined>): boolean {
-  return [env.CI, env.GITHUB_ACTIONS].some((v) => !['', '0', 'false'].includes((v ?? '').trim().toLowerCase()));
-}
-
 /**
  * Reads the latest release. In CI a failure throws, so the build fails and the last good
  * deployment stays live. Elsewhere it warns and returns {@link RELEASE_FALLBACK}.
@@ -74,25 +48,22 @@ export function isCI(env: Record<string, string | undefined>): boolean {
 export async function loadRelease({
   fetch: fetchFn = fetch,
   env = process.env,
-  warn = console.warn,
-}: LoadReleaseOptions = {}): Promise<ReleaseInfo> {
-  try {
-    return await fetchRelease(fetchFn, env.GITHUB_TOKEN);
-  } catch (error) {
-    const reason = error instanceof Error ? error.message : String(error);
-    if (isCI(env)) throw new Error(`Couldn't read the latest RavensKeep release: ${reason}`, { cause: error });
-    warn(`[release] Couldn't read the latest release (${reason}). Linking to ${RELEASE_FALLBACK.exeUrl} with no version.`);
-    return RELEASE_FALLBACK;
-  }
+  warn,
+}: GitHubReadOptions = {}): Promise<ReleaseInfo> {
+  return readOrFallback(
+    () => fetchRelease(fetchFn, env.GITHUB_TOKEN),
+    {
+      what: 'the latest RavensKeep release',
+      instead: `Linking to ${RELEASE_FALLBACK.exeUrl} with no version.`,
+      value: RELEASE_FALLBACK,
+    },
+    { env, warn },
+  );
 }
 
 async function fetchRelease(fetchFn: typeof fetch, token: string | undefined): Promise<Release> {
-  const headers: Record<string, string> = {
-    Accept: 'application/vnd.github+json',
-    'X-GitHub-Api-Version': '2022-11-28',
-  };
-  if (token) headers.Authorization = `Bearer ${token}`;
-  const release = (await getOk(fetchFn, LATEST_RELEASE_API, headers).then((r) => r.json())) as GitHubRelease;
+  const release = await getApi<GitHubRelease>(fetchFn, `${RELEASES_API}/latest`, token);
+  if (!release.published_at) throw new Error(`release ${release.tag_name} isn't published`);
 
   // The installer named for this release's tag, so a beta or other build beside it is never picked.
   const version = release.tag_name.replace(/^v/, '');
@@ -109,12 +80,6 @@ async function fetchRelease(fetchFn: typeof fetch, token: string | undefined): P
     exeSize: exe.size,
     sha256: parseSha256(await getOk(fetchFn, checksum.browser_download_url).then((r) => r.text()), exeName),
   };
-}
-
-async function getOk(fetchFn: typeof fetch, url: string, headers?: Record<string, string>): Promise<Response> {
-  const response = await fetchFn(url, { headers, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
-  if (!response.ok) throw new Error(`GET ${url} answered ${response.status} ${response.statusText}`.trim());
-  return response;
 }
 
 /**
