@@ -1,0 +1,37 @@
+---
+/** A landing-page section: a heading, an optional intro, and its content. */
+interface Props {
+  id: string;
+  title: string;
+  intro?: string;
+  /** Set the section on the panel colour, to separate it from its neighbours. */
+  raised?: boolean;
+}
+
+const { id, title, intro, raised = false } = Astro.props;
+const headingId = `${id}-title`;
+---
+
+<section id={id} class:list={['section', { raised }]} aria-labelledby={headingId}>
+  <div class="container">
+    <h2 id={headingId}>{title}</h2>
+    {intro && <p class="intro">{intro}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section {
+    padding-block: clamp(3rem, 2rem + 4vw, 5.5rem);
+  }
+  .raised {
+    background: var(--rk-panel);
+    border-block: 1px solid var(--rk-line);
+  }
+  .intro {
+    max-width: 44rem;
+    font-size: 1.125rem;
+    color: var(--rk-dim);
+    margin-bottom: 2rem;
+  }
+</style>

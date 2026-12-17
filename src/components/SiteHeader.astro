@@ -1,0 +1,68 @@
+---
+/** The landing page's header: the app's mark, the wordmark and a few links. */
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { LINKS, SITE_TITLE } from '../lib/site';
+---
+
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="/">
+      <Image src={logo} alt="" width={32} height={32} densities={[1, 2]} loading="eager" />
+      <span>{SITE_TITLE}</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href={LINKS.guide}>Guide</a></li>
+        <li class="wide-only"><a href="#download">Download</a></li>
+        <li><a href={LINKS.github}>GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background: var(--rk-panel);
+    border-bottom: 1px solid var(--rk-line);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4rem;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-family: var(--rk-serif);
+    font-size: 1.375rem;
+    font-weight: 600;
+    color: var(--rk-text);
+    text-decoration: none;
+  }
+  ul {
+    display: flex;
+    gap: 0.25rem 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  nav a {
+    display: inline-block;
+    padding: 0.5rem 0;
+    color: var(--rk-text);
+    text-decoration: none;
+  }
+  nav a:hover {
+    color: var(--rk-accent);
+  }
+  /* On a phone the hero's download button is right below, so the header drops its link. */
+  @media (max-width: 30rem) {
+    .wide-only {
+      display: none;
+    }
+  }
+</style>

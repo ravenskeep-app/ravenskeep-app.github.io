@@ -1,0 +1,59 @@
+---
+/** The footer on every page: the landing page's and the guide's. */
+import { LINKS } from '../lib/site';
+
+const links = [
+  { label: 'Guide', href: LINKS.guide },
+  { label: 'Changelog', href: LINKS.changelog },
+  { label: 'FAQ', href: LINKS.faq },
+  { label: 'Privacy', href: LINKS.privacy },
+  { label: 'Feedback', href: LINKS.feedback },
+  { label: 'GitHub', href: LINKS.github },
+];
+---
+
+<footer class="site-footer">
+  <nav aria-label="Site">
+    <ul>
+      {links.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+    </ul>
+  </nav>
+  <p>
+    RavensKeep is an independent product. It isn’t affiliated with, endorsed or sponsored by any game
+    publisher, platform or AI provider it mentions, including Wizards of the Coast, Paizo, Discord,
+    Anthropic or OpenAI. All trademarks belong to their owners.
+  </p>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--rk-line);
+    margin-top: 3rem;
+    padding: 2rem 0 1rem;
+    font-family: var(--rk-sans);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--rk-dim);
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+  }
+  a {
+    display: inline-block;
+    padding: 0.25rem 0;
+    color: var(--rk-accent);
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  p {
+    max-width: 48rem;
+    margin: 0;
+  }
+</style>

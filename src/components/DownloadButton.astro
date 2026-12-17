@@ -1,0 +1,44 @@
+---
+/**
+ * The Download for Windows button. It links straight to the latest installer, so it works
+ * without JavaScript, and names the version and size when the build could read them.
+ */
+import { formatSize, getRelease } from '../lib/release';
+
+const release = await getRelease();
+const detail = release.version ? `v${release.version} · ${formatSize(release.exeSize)}` : null;
+---
+
+<a class="download" href={release.exeUrl}>
+  <span class="label">Download for Windows</span>
+  {detail && <span class="detail">{detail}</span>}
+</a>
+
+<style>
+  .download {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0.625rem 1.5rem;
+    border-radius: var(--rk-radius);
+    background: var(--rk-accent-dim);
+    border: 1px solid var(--rk-accent-dim);
+    color: var(--rk-bright);
+    text-decoration: none;
+    line-height: 1.3;
+  }
+  .download:hover {
+    background: var(--rk-accent);
+    border-color: var(--rk-accent);
+    color: var(--rk-on-accent);
+  }
+  .label {
+    font-weight: 600;
+    font-size: 1.0625rem;
+  }
+  .detail {
+    font-size: 0.875rem;
+  }
+</style>

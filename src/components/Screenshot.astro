@@ -1,0 +1,36 @@
+---
+/** One of the app's screenshots, framed like a window, in responsive sizes. */
+import { Image } from 'astro:assets';
+import type { Screenshot } from '../lib/screenshots';
+
+interface Props {
+  shot: Screenshot;
+  /** The `sizes` attribute: how wide the picture shows at each viewport width. */
+  sizes: string;
+  /** Load at once, for the picture above the fold. */
+  eager?: boolean;
+}
+
+const { shot, sizes, eager = false } = Astro.props;
+---
+
+<Image
+  class="screenshot"
+  src={shot.src}
+  alt={shot.alt}
+  widths={[480, 800, 1200, 1600, 2048]}
+  sizes={sizes}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : 'auto'}
+/>
+
+<style>
+  .screenshot {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rk-line);
+    border-radius: var(--rk-radius);
+    box-shadow: 0 1rem 2.5rem var(--rk-shadow);
+  }
+</style>

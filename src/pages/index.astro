@@ -1,0 +1,79 @@
+---
+import DownloadCTA from '../components/DownloadCTA.astro';
+import FeatureRow from '../components/FeatureRow.astro';
+import Hero from '../components/Hero.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import PlayersAndGMs from '../components/PlayersAndGMs.astro';
+import PrivacyCost from '../components/PrivacyCost.astro';
+import Section from '../components/Section.astro';
+import Base from '../layouts/Base.astro';
+import { SCREENSHOTS } from '../lib/screenshots';
+import { SITE_TAGLINE, SITE_TITLE } from '../lib/site';
+---
+
+<Base title={`${SITE_TITLE}: ${SITE_TAGLINE}`}>
+  <Hero />
+  <HowItWorks />
+
+  <Section id="features" title="What it does" raised>
+    <FeatureRow title="Live suggestions in your character’s voice" shot={SCREENSHOTS.session}>
+      <p>
+        It only asks the AI when a moment might deserve a nudge. That’s usually when someone names a
+        person, place or thing from your notes, or when you press <strong>Check in</strong>. Ideas come
+        in your character’s voice, with a line on why.
+      </p>
+      <p>
+        <strong>Guidance</strong> sets how often it speaks up on its own, and you can type a short
+        question to point it at something: “What should I ask the old hag?”
+      </p>
+    </FeatureRow>
+
+    <FeatureRow title="Ask your campaign anything" shot={SCREENSHOTS.ask} flip>
+      <p>
+        Ask “What did Old Mother Hesk ask us to do?” and get an answer from your notes and past
+        sessions. Names in the answer link to their entries, and <strong>Drawn from</strong> opens each
+        source.
+      </p>
+    </FeatureRow>
+
+    <FeatureRow title="Notes: the Compendium, with a picture for each entry" shot={SCREENSHOTS.entry}>
+      <p>
+        An entry for every NPC, place, faction, item, god and plot thread, with a picture you can paste,
+        drop in or generate, plus tabs, tags, relationships and secrets.
+        Entries link to each other with <code>[[links]]</code>, and hovering over a name shows a preview card.
+      </p>
+      <p>
+        Paste a player’s guide or a handout, or open a PDF, and it proposes entries for the people,
+        places and factions in it. You review each change before it’s saved.
+      </p>
+    </FeatureRow>
+
+    <FeatureRow
+      title="Journal: recaps of every session, and an exported wiki for your group"
+      shot={SCREENSHOTS.journal}
+      flip
+    >
+      <p>
+        The Journal lists every session, with its recap, memory, transcript and notes. It can
+        illustrate a session as a short picture story to share with your group.
+      </p>
+      <p>
+        <strong>Export wiki</strong> writes a read-only website of the entries you put in the wiki, for
+        your group. Secrets never go.
+      </p>
+    </FeatureRow>
+
+    <FeatureRow title="Works at the table, on Discord, or in a game’s text chat" shot={SCREENSHOTS.wizard}>
+      <p>
+        It hears your microphone and your PC’s audio, which includes everyone on a Discord or browser
+        call. With Discord connected, every line is labelled with who said it, and no bot joins your
+        call.
+      </p>
+      <p>For games played in text chat, it reads the game’s chat log file or the chat box on screen.</p>
+    </FeatureRow>
+  </Section>
+
+  <PlayersAndGMs />
+  <PrivacyCost />
+  <DownloadCTA />
+</Base>

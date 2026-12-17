@@ -1,0 +1,56 @@
+---
+import { LINKS, SITE_TAGLINE } from '../lib/site';
+import { SCREENSHOTS } from '../lib/screenshots';
+import DownloadButton from './DownloadButton.astro';
+import Screenshot from './Screenshot.astro';
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container">
+    <div class="copy">
+      <h1 id="hero-title">{SITE_TAGLINE}</h1>
+      <p class="lede">
+        RavensKeep listens to your game, whether you play around a table, on a Discord call or in a
+        game’s text chat. When a moment calls for it, the Raven suggests an idea or two in your
+        character’s voice, drawn from your notes and from everything that has happened in earlier
+        sessions. After the game it writes the recap.
+      </p>
+      <p class="for">For Windows, whether you’re a player or the game master.</p>
+      <div class="actions">
+        <DownloadButton />
+        <a class="guide" href={LINKS.guide}>Read the guide</a>
+      </div>
+    </div>
+    <Screenshot shot={SCREENSHOTS.session} sizes="(min-width: 72rem) 70rem, 100vw" eager />
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(3rem, 2rem + 4vw, 5.5rem);
+    background: linear-gradient(180deg, var(--rk-accent-wash), var(--rk-bg) 70%);
+  }
+  .copy {
+    max-width: 46rem;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+  }
+  .lede {
+    font-size: 1.1875rem;
+  }
+  .for {
+    color: var(--rk-dim);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem 1.75rem;
+    margin-top: 1.75rem;
+  }
+  .guide {
+    padding: 0.5rem 0;
+    font-weight: 600;
+  }
+</style>
