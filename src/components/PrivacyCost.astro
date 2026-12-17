@@ -1,8 +1,10 @@
 ---
 import { LINKS } from '../lib/site';
+import GoesOnline from './GoesOnline.astro';
 import Section from './Section.astro';
 
-const points = [
+/** Each point's text, after the promise of what RavensKeep goes online for when `online` is set. */
+const points: { title: string; text: string; online?: boolean }[] = [
   {
     title: 'Transcription runs on your PC',
     text: 'whisper.cpp runs locally, and no audio is ever sent anywhere. Recordings are made only when you tick Record this session.',
@@ -13,7 +15,8 @@ const points = [
   },
   {
     title: 'No telemetry',
-    text: 'Apart from the AI, RavensKeep goes online only to check for a new version, to download the speech model and whisper.cpp (and the voice model, if you tag speakers by voice), and to sign in to Discord if you turn on speaker names. Your API keys stay in Windows Credential Manager.',
+    online: true,
+    text: 'Your API keys stay in Windows Credential Manager.',
   },
 ];
 ---
@@ -21,10 +24,12 @@ const points = [
 <Section id="privacy-and-cost" title="Privacy and cost">
   <ul class="points">
     {
-      points.map(({ title, text }) => (
+      points.map(({ title, text, online }) => (
         <li>
           <h3>{title}</h3>
-          <p>{text}</p>
+          <p>
+            {online && <GoesOnline />} {text}
+          </p>
         </li>
       ))
     }

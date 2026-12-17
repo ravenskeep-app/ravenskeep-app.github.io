@@ -1,0 +1,12 @@
+---
+/**
+ * The promise of what RavensKeep goes online for, apart from the AI, on the landing page and
+ * the Privacy page. One sentence, with no wrapper, so it can sit inside a paragraph.
+ */
+import { LINKS } from '../lib/site';
+---
+
+Apart from the AI, RavensKeep goes online only to check <a href={LINKS.releases}>its releases on
+GitHub</a> for a new version when it starts, to download the speech model (from Hugging Face) and
+whisper.cpp (from GitHub), to download the voice model (from GitHub) if you turn on{' '}
+<strong>Tag speakers by voice</strong>, and to sign in to Discord if you turn on speaker names.
