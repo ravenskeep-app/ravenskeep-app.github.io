@@ -35,7 +35,8 @@ what goes online.
 ## Do I need a graphics card?
 
 No. Transcription runs on the CPU, or on any graphics card with Vulkan (AMD, Intel or NVIDIA). A
-graphics card makes it a lot faster, and lets **Auto** pick a more accurate speech model. See
+graphics card makes it a lot faster. On one with 2.5 GB of memory or more, **Auto** also picks
+a more accurate speech model. See
 [System requirements](/guide/system-requirements/).
 
 ## Where is my data? Does uninstalling delete it?
