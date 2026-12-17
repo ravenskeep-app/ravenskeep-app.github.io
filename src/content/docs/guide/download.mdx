@@ -31,12 +31,13 @@ The latest installer's SHA-256 is:
 To check yours, open PowerShell in the folder you saved it to and run:
 
 ```powershell
-Get-FileHash .\RavensKeep-Setup-x.y.z.exe
+(Get-FileHash .\RavensKeep-Setup-x.y.z.exe).Hash -eq 'the SHA-256 above'
 ```
 
-with the version you downloaded in place of `x.y.z`. The `Hash` it prints must be the same as
-the one above, or the one in the release's notes. If it isn't, don't run the installer: download
-it again.
+with the version you downloaded in place of `x.y.z`, and the SHA-256 above, or the one in the
+release's notes, pasted between the quotes. It prints `True` when they match. `Get-FileHash`
+prints its hash in capitals, and `-eq` ignores case, so compare this way rather than by eye. If
+it prints `False`, don't run the installer: download it again.
 
 ## Updates
 
