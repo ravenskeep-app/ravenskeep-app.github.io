@@ -6,7 +6,6 @@
 import { LINKS } from './site';
 
 const LATEST_RELEASE_API = 'https://api.github.com/repos/ravenskeep-app/releases/releases/latest';
-const INSTALLER = /^RavensKeep-Setup-.+\.exe$/;
 
 /** The latest release's installer. */
 export interface Release {
@@ -93,17 +92,20 @@ async function fetchRelease(fetchFn: typeof fetch, token: string | undefined): P
   if (token) headers.Authorization = `Bearer ${token}`;
   const release = (await getOk(fetchFn, LATEST_RELEASE_API, headers).then((r) => r.json())) as GitHubRelease;
 
-  const exe = release.assets.find((a) => INSTALLER.test(a.name));
-  if (!exe) throw new Error(`release ${release.tag_name} has no RavensKeep-Setup-*.exe asset`);
-  const checksum = release.assets.find((a) => a.name === `${exe.name}.sha256`);
-  if (!checksum) throw new Error(`release ${release.tag_name} has no ${exe.name}.sha256 asset`);
+  // The installer named for this release's tag, so a beta or other build beside it is never picked.
+  const version = release.tag_name.replace(/^v/, '');
+  const exeName = `RavensKeep-Setup-${version}.exe`;
+  const exe = release.assets.find((a) => a.name === exeName);
+  if (!exe) throw new Error(`release ${release.tag_name} has no ${exeName} asset`);
+  const checksum = release.assets.find((a) => a.name === `${exeName}.sha256`);
+  if (!checksum) throw new Error(`release ${release.tag_name} has no ${exeName}.sha256 asset`);
 
   return {
-    version: release.tag_name.replace(/^v/, ''),
+    version,
     date: release.published_at,
     exeUrl: exe.browser_download_url,
     exeSize: exe.size,
-    sha256: parseSha256(await getOk(fetchFn, checksum.browser_download_url).then((r) => r.text())),
+    sha256: parseSha256(await getOk(fetchFn, checksum.browser_download_url).then((r) => r.text()), exeName),
   };
 }
 
@@ -113,11 +115,18 @@ async function getOk(fetchFn: typeof fetch, url: string, headers?: Record<string
   return response;
 }
 
-/** The hash from a `sha256sum`-style file: "<hex>  <file name>". */
-export function parseSha256(text: string): string {
-  const hash = text.trim().split(/\s+/)[0]?.toLowerCase() ?? '';
-  if (!/^[0-9a-f]{64}$/.test(hash)) throw new Error('the .sha256 asset holds no SHA-256');
-  return hash;
+/**
+ * The hash of `fileName` from a `sha256sum`-style file, whose lines read "<hex>  <file name>"
+ * (or "<hex> *<file name>"). A file of one bare hash, with no name, is taken as that file's.
+ */
+export function parseSha256(text: string, fileName: string): string {
+  const lines = text
+    .split(/\r?\n/)
+    .map((line) => line.trim().match(/^([0-9a-f]{64})(?:\s+\*?(.+))?$/i))
+    .filter((m) => m !== null);
+  const line = lines.find((m) => m[2] === fileName) ?? (lines.length === 1 && !lines[0][2] ? lines[0] : undefined);
+  if (!line) throw new Error(`the .sha256 asset holds no SHA-256 for ${fileName}`);
+  return line[1].toLowerCase();
 }
 
 let cached: Promise<ReleaseInfo> | undefined;

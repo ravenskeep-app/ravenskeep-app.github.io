@@ -58,8 +58,13 @@ describe('loadRelease', () => {
     expect(init.headers.Authorization).toBe('Bearer ghs_token');
   });
 
-  it('skips assets that are not the installer', async () => {
-    const assets = [{ name: 'notes.txt', size: 1, browser_download_url: 'https://x/notes.txt' }, ...latest.assets];
+  it('picks the installer named for the tag, not a beta or arm64 build beside it', async () => {
+    const assets = [
+      { name: 'notes.txt', size: 1, browser_download_url: 'https://x/notes.txt' },
+      { name: 'RavensKeep-Setup-0.1.5-beta.exe', size: 1, browser_download_url: 'https://x/beta.exe' },
+      { name: 'RavensKeep-Setup-0.1.4-arm64.exe', size: 1, browser_download_url: 'https://x/arm64.exe' },
+      ...latest.assets,
+    ];
     const fetch = fakeFetch({
       '/releases/latest': api({ ...latest, assets }),
       '.exe.sha256': text(SHA),
@@ -79,7 +84,24 @@ describe('loadRelease', () => {
 
     it('fails when the release has no installer', async () => {
       const fetch = fakeFetch({ '/releases/latest': api({ ...latest, assets: [latest.assets[1]] }) });
-      await expect(loadRelease({ fetch, env: ACTIONS })).rejects.toThrow(/no RavensKeep-Setup-\*\.exe asset/);
+      await expect(loadRelease({ fetch, env: ACTIONS })).rejects.toThrow(/no RavensKeep-Setup-0\.1\.4\.exe asset/);
+    });
+
+    it('fails when the only installer is for another version', async () => {
+      const assets = [
+        { name: 'RavensKeep-Setup-0.1.5-beta.exe', size: 1, browser_download_url: 'https://x/beta.exe' },
+        { name: 'RavensKeep-Setup-0.1.5-beta.exe.sha256', size: 1, browser_download_url: 'https://x/beta.exe.sha256' },
+      ];
+      const fetch = fakeFetch({ '/releases/latest': api({ ...latest, assets }) });
+      await expect(loadRelease({ fetch, env: ACTIONS })).rejects.toThrow(/no RavensKeep-Setup-0\.1\.4\.exe asset/);
+    });
+
+    it('fails when the checksum file has no line for the installer', async () => {
+      const fetch = fakeFetch({
+        '/releases/latest': api(latest),
+        '.exe.sha256': text(`${SHA}  RavensKeep-Setup-0.1.3.exe\n`),
+      });
+      await expect(loadRelease({ fetch, env: ACTIONS })).rejects.toThrow(/no SHA-256 for RavensKeep-Setup-0\.1\.4\.exe/);
     });
 
     it('fails when the release has no checksum', async () => {
@@ -127,8 +149,24 @@ describe('isCI', () => {
 });
 
 describe('parseSha256', () => {
+  const EXE = 'RavensKeep-Setup-0.1.4.exe';
+  const OTHER = 'f'.repeat(64);
+
   it('reads a sha256sum line and lowercases it', () => {
-    expect(parseSha256(`${SHA.toUpperCase()} *RavensKeep-Setup-0.1.4.exe\n`)).toBe(SHA);
+    expect(parseSha256(`${SHA.toUpperCase()} *${EXE}\n`, EXE)).toBe(SHA);
+  });
+
+  it('finds the installer’s line among several', () => {
+    expect(parseSha256(`${OTHER}  RavensKeep-Setup-0.1.4-arm64.exe\r\n${SHA}  ${EXE}\r\n`, EXE)).toBe(SHA);
+  });
+
+  it('takes a lone bare hash as the installer’s', () => {
+    expect(parseSha256(`${SHA}\n`, EXE)).toBe(SHA);
+  });
+
+  it('fails when no line names the installer', () => {
+    expect(() => parseSha256(`${OTHER}  a.exe\n${SHA}  b.exe\n`, EXE)).toThrow(/no SHA-256 for/);
+    expect(() => parseSha256(`${OTHER}\n${SHA}\n`, EXE)).toThrow(/no SHA-256 for/);
   });
 });
 
