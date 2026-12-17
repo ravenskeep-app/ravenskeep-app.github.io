@@ -67,21 +67,32 @@ gh api repos/ravenskeep-app/ravenskeep-app.github.io/dispatches -f event_type=re
 
 ### Pages settings
 
-Pages must build from **GitHub Actions** (Settings › Pages › Source), not from a branch:
+Pages must build from **GitHub Actions** (Settings › Pages › Source), not from a branch. A
+branch build would publish this repository as it stands: the README rendered by Jekyll and the
+raw source files, with no root `CNAME`. Switch the source, and pin the custom domain, **before**
+the first push of this site to `main`. The site already deployed keeps serving until the first
+Actions deployment replaces it.
 
 ```sh
-gh api -X PUT repos/ravenskeep-app/ravenskeep-app.github.io/pages -f build_type=workflow
+gh api -X PUT repos/ravenskeep-app/ravenskeep-app.github.io/pages -f build_type=workflow -f cname=ravenskeep.app
 ```
 
 With an Actions build, the custom domain lives in the Pages settings, and `public/CNAME` keeps a
-copy of it in the site. To check that it and HTTPS are still on:
+copy of it in the site. To check the source, the domain and HTTPS:
 
 ```sh
 gh api repos/ravenskeep-app/ravenskeep-app.github.io/pages --jq '{build_type, cname, https_enforced, status}'
 ```
 
 That should show `"build_type": "workflow"`, `"cname": "ravenskeep.app"` and
-`"https_enforced": true`.
+`"https_enforced": true`. If HTTPS is off, turn it on:
+
+```sh
+gh api -X PUT repos/ravenskeep-app/ravenskeep-app.github.io/pages -F https_enforced=true
+```
+
+Then check that `curl -sI https://www.ravenskeep.app` answers with a redirect to
+`https://ravenskeep.app/`. After that, merge, or run the workflow on `main`.
 
 ## Rules for the site
 
