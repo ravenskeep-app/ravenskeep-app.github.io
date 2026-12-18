@@ -10,8 +10,8 @@ table that they're being transcribed, and follow the recording laws where each o
 
 - Audio and transcription. whisper.cpp runs locally, and no audio is ever sent anywhere.
 - Recordings, made only while **Record this session** is ticked (it's off by default).
-- Voice tagging. **Tag speakers by voice** matches voices on your PC, and the voices you enrol
-  stay there.
+- Voice tagging. **Tag speakers by voice** matches voices on your PC, and the voice prints it
+  keeps, which are numbers rather than recordings, stay there. Backups and exports leave them out.
 - Discord speaker names, read from the Discord app on your PC. No bot joins the call.
 - Your API keys, in Windows Credential Manager.
 - PDFs you import. Their text is read on your PC, and only the text you then import is sent.
@@ -25,8 +25,8 @@ Only when you've picked one:
 | Suggestions | The last few minutes of transcript with speaker names, and excerpts from your notes |
 | Writing | The session's transcript, for recaps, memory, notes updates and illustrated stories. For **Update from notes…**, the entry, the entries linked to it and the recap passages that name it. For **Import from a source…**, the text you import and the entries it names |
 | Ask | Your question, earlier turns of the chat, recent recaps and excerpts from your notes |
-| Pictures | Descriptions of the scene or entry, and Compendium pictures with their descriptions as reference |
-| Describe pictures with | One Compendium picture at a time, with nothing else from your notes |
+| Pictures | Descriptions of the scene or entry, and Compendium pictures and cast portraits with their descriptions as reference |
+| Describe pictures with | One Compendium picture or cast portrait at a time, with nothing else from your notes |
 
 With every job set to **Disabled** (the default), nothing is sent. Ollama stays on your
 network. Anthropic, OpenRouter and the Claude CLI send data to that company, under its own
