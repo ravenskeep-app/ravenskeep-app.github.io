@@ -4,6 +4,7 @@ import { LINKS } from '../lib/site';
 import DownloadButton from './DownloadButton.astro';
 import InstallerSha from './InstallerSha.astro';
 import Section from './Section.astro';
+import SmartScreenNote from './SmartScreenNote.astro';
 import SystemRequirements from './SystemRequirements.astro';
 
 const release = await getRelease();
@@ -32,10 +33,7 @@ const release = await getRelease();
       <h3>System requirements</h3>
       <SystemRequirements />
       <p class="note">
-        It installs for your Windows account only, with no administrator prompt. The installer is
-        code-signed, but a new release may still show “Windows protected your PC” while its signature
-        builds a reputation with SmartScreen.
-        Click <strong>More info</strong>, then <strong>Run anyway</strong>.{' '}
+        It installs for your Windows account only, with no administrator prompt. <SmartScreenNote />{' '}
         <a href={LINKS.download}>More about installing</a>
       </p>
     </div>
