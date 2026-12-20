@@ -106,6 +106,25 @@ describe('shiftHeadings', () => {
     expect(shiftHeadings('- A fix.', 3)).toBe('- A fix.');
   });
 
+  it('leaves a longer fence open past a shorter fence line inside it', () => {
+    const notes = '## Install\n````md\n```\n# not a heading\n```\n````\n## After';
+    expect(shiftHeadings(notes, 3)).toBe('### Install\n````md\n```\n# not a heading\n```\n````\n### After');
+  });
+
+  it('turns underlined (setext) headings into # headings at the shifted level', () => {
+    expect(shiftHeadings('Install\n-------\nRun it.', 3)).toBe('### Install\nRun it.');
+    expect(shiftHeadings('Title\n===\n## Sub', 3)).toBe('### Title\n#### Sub');
+  });
+
+  it('keeps a setext heading’s inline Markdown, and reads a --- after a blank line as a rule', () => {
+    expect(shiftHeadings('**Live** sessions\n---', 3)).toBe('### **Live** sessions');
+    expect(shiftHeadings('A fix.\n\n---\n\n### Next', 3)).toBe('A fix.\n\n---\n\n### Next');
+  });
+
+  it('shifts closing #s and indented headings like any other', () => {
+    expect(shiftHeadings('  ## Install ##', 3)).toBe('  ### Install ##');
+  });
+
   it('goes no deeper than level 6', () => {
     expect(shiftHeadings('# One\n###### Six', 3)).toBe('### One\n###### Six');
   });
